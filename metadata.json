@@ -1,0 +1,6 @@
+{
+  "name": "ECONEX – Intelligent Campus Resource & Sustainability System",
+  "description": "Sense. Analyse. Predict. Sustain. Offline-first edge intelligence system for campus electricity and water monitoring, anomaly investigation, predictive forecasting, leakage detection, and decision simulation across five campus zones.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

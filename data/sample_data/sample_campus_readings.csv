@@ -1,0 +1,13 @@
+sensor_id,zone_id,timestamp,occupancy,electricity_kwh,water_litres,day_type,operating_status,operating_hours
+SEN-CLS-01,classroom,2026-04-06T09:00:00Z,48,6.85,10.6,weekday,operating,08:00-17:00
+SEN-CLS-01,classroom,2026-04-06T10:00:00Z,52,7.30,11.4,weekday,operating,08:00-17:00
+SEN-CLS-01,classroom,2026-04-06T23:00:00Z,0,6.40,0.4,weekday,closed,08:00-17:00
+SEN-LAB-02,lab,2026-04-06T10:00:00Z,41,16.10,11.5,weekday,operating,08:00-18:00
+SEN-LAB-02,lab,2026-04-06T02:00:00Z,0,3.42,0.7,weekday,standby,08:00-18:00
+SEN-WSH-03,washroom,2026-04-06T12:00:00Z,20,2.45,178.0,weekday,operating,07:00-20:00
+SEN-WSH-03,washroom,2026-04-06T03:00:00Z,0,0.34,59.5,weekday,closed,07:00-20:00
+SEN-SEM-04,seminar,2026-04-06T11:00:00Z,118,23.60,86.0,weekday,event,09:00-18:00
+SEN-CNT-05,canteen,2026-04-06T13:00:00Z,196,27.80,286.4,weekday,operating,07:00-20:00
+SEN-CNT-05,canteen,2026-04-06T03:00:00Z,0,3.12,3.4,weekday,closed,07:00-20:00
+SEN-CNT-05,canteen,2026-04-06T03:00:00Z,0,3.12,3.4,weekday,closed,07:00-20:00
+SEN-BAD-99,rooftop,2026-04-06T04:00:00Z,-3,invalid,12.0,weekday,closed,08:00-18:00

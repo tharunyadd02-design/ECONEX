@@ -14,6 +14,7 @@ import { ReportsEvidenceView } from './components/ReportsEvidenceView.tsx';
 import { SensorControlView } from './components/SensorControlView.tsx';
 import { SmartAlertCentreView } from './components/SmartAlertCentreView.tsx';
 import { SustainabilityView } from './components/SustainabilityView.tsx';
+import { WokwiTelemetryPanel } from './components/WokwiTelemetryPanel.tsx';
 
 const WORKSPACE_SECTIONS: Array<{ id: WorkspaceSection; label: string; group: string }> = [
   { id: 'campus', label: 'Live Virtual Campus', group: 'Monitoring' },
@@ -286,16 +287,32 @@ export default function App() {
           )}
 
           {error ? (
-            <div className="max-w-lg bg-[#F4EDE0] border border-[#FF6B5B] rounded-md p-6 space-y-3 text-sm">
-              <h1 className="font-semibold text-[#14213D] underline decoration-[#FF6B5B] decoration-2 underline-offset-2">Local backend unavailable</h1>
-              <p className="text-xs text-[#14213D]/80">{error}</p>
-              <button
-                type="button"
-                onClick={() => void loadInitial()}
-                className="px-4 py-2 text-xs font-semibold text-[#14213D] bg-[#FF6B5B] rounded hover:bg-[#FF6B5B]/85"
-              >
-                Retry Connection
-              </button>
+            <div className="max-w-[1360px] mx-auto space-y-6">
+              <div className="bg-[#F4EDE0] border border-[#FF6B5B] rounded-md p-5 flex flex-wrap items-start justify-between gap-4 text-sm">
+                <div className="space-y-1.5 max-w-2xl">
+                  <h1 className="font-semibold text-[#14213D] underline decoration-[#FF6B5B] decoration-2 underline-offset-2">
+                    Static read-only mode — Node.js backend unavailable
+                  </h1>
+                  <p className="text-xs text-[#14213D]/80 leading-relaxed">
+                    Could not reach <span className="font-mono">/api/state</span> ({error}). Static hosts such as GitHub Pages serve only the frontend bundle and cannot run the Express server, local SQLite database, ML training, or MQTT actuator bridge. Deploy with a Node.js host (such as Cloud Run, Render, or Railway) for full offline/SQLite and actuator features. Read-only Supabase views remain available below when <span className="font-mono">VITE_SUPABASE_URL</span> and <span className="font-mono">VITE_SUPABASE_PUBLISHABLE_KEY</span> are set at build time.
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => void loadInitial()}
+                  className="px-4 py-2 text-xs font-semibold text-[#14213D] bg-[#FF6B5B] rounded hover:bg-[#FF6B5B]/85 shrink-0"
+                >
+                  Retry Connection
+                </button>
+              </div>
+              {section === 'research' ? (
+                <HistoricalResearchView />
+              ) : (
+                <>
+                  <WokwiTelemetryPanel onSelectZone={setSelectedZone} />
+                  <HistoricalResearchView compact onOpenFullView={() => handleNavigate('research')} />
+                </>
+              )}
             </div>
           ) : !snapshot ? (
             <div className="py-20 text-center text-sm text-[#14213D]/70">

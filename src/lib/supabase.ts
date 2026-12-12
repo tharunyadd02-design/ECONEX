@@ -201,12 +201,30 @@ export async function getSupabaseClient(forceRefresh = false): Promise<SupabaseC
       return cachedResolution;
     }
 
-    const res = await fetch('/api/supabase/public-config', {
-      cache: 'no-store',
-      headers: { Accept: 'application/json' },
-    });
-    if (!res.ok) {
-      throw new Error(`Unable to read Supabase public configuration (HTTP ${res.status}).`);
+    let res: Response;
+    try {
+      res = await fetch('/api/supabase/public-config', {
+        cache: 'no-store',
+        headers: { Accept: 'application/json' },
+      });
+    } catch {
+      res = new Response(null, { status: 503 });
+    }
+    const contentType = res.headers.get('content-type') ?? '';
+    if (!res.ok || !contentType.includes('application/json')) {
+      cachedResolution = {
+        client: null,
+        config: {
+          configured: false,
+          url: null,
+          publishableKey: null,
+          keyType: null,
+          sourceVars: { urlVar: null, keyVar: null },
+          blockedReason:
+            'No runtime backend detected and VITE_SUPABASE_URL / VITE_SUPABASE_PUBLISHABLE_KEY were not provided at build time. Add those public values to your static host build variables (never use a service_role key).',
+        },
+      };
+      return cachedResolution;
     }
     const serverCfg = (await res.json()) as SupabaseBrowserConfig;
     cachedResolution = buildClientFromConfig(serverCfg);

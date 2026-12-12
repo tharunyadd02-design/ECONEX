@@ -152,7 +152,9 @@ export function WokwiTelemetryPanel({ shared, onSelectZone }: WokwiTelemetryPane
           <ShieldCheck className="w-4 h-4 text-[#FF6B5B] mt-0.5 shrink-0" aria-hidden="true" />
           <p className="text-[#14213D]/80">
             Configure <span className="font-mono text-[#14213D]">SUPABASE_URL</span> and{' '}
-            <span className="font-mono text-[#14213D]">SUPABASE_PUBLISHABLE_KEY</span> in environment secrets to read simulated ESP32 records. No placeholder values are generated.
+            <span className="font-mono text-[#14213D]">SUPABASE_PUBLISHABLE_KEY</span> in server secrets (or{' '}
+            <span className="font-mono text-[#14213D]">VITE_SUPABASE_URL</span> and{' '}
+            <span className="font-mono text-[#14213D]">VITE_SUPABASE_PUBLISHABLE_KEY</span> for static GitHub Pages builds) to read simulated ESP32 records. No placeholder values are generated.
           </p>
         </div>
       )}

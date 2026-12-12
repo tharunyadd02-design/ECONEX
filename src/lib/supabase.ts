@@ -86,14 +86,15 @@ function isValidHttpsSupabaseUrl(raw: string): boolean {
 }
 
 function readViteBuildConfig(): SupabaseBrowserConfig | null {
-  const env = (import.meta as unknown as { env?: Record<string, string | undefined> }).env ?? {};
-  const rawUrl = (env.VITE_SUPABASE_URL ?? '').trim();
-  const keyVar = env.VITE_SUPABASE_PUBLISHABLE_KEY?.trim()
+  const rawUrl = (import.meta.env.VITE_SUPABASE_URL ?? '').trim();
+  const rawPublishable = (import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY ?? '').trim();
+  const rawAnon = (import.meta.env.VITE_SUPABASE_ANON_KEY ?? '').trim();
+  const keyVar = rawPublishable
     ? 'VITE_SUPABASE_PUBLISHABLE_KEY'
-    : env.VITE_SUPABASE_ANON_KEY?.trim()
+    : rawAnon
       ? 'VITE_SUPABASE_ANON_KEY'
       : null;
-  const rawKey = keyVar ? (env[keyVar] ?? '').trim() : '';
+  const rawKey = rawPublishable || rawAnon;
 
   if (!rawUrl && !rawKey) return null;
   if (!rawUrl || !rawKey) {
@@ -220,8 +221,7 @@ export async function getSupabaseClient(forceRefresh = false): Promise<SupabaseC
           publishableKey: null,
           keyType: null,
           sourceVars: { urlVar: null, keyVar: null },
-          blockedReason:
-            'No runtime backend detected and VITE_SUPABASE_URL / VITE_SUPABASE_PUBLISHABLE_KEY were not provided at build time. Add those public values to your static host build variables (never use a service_role key).',
+          blockedReason: null,
         },
       };
       return cachedResolution;

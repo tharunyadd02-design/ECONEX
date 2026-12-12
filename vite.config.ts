@@ -4,9 +4,18 @@ import fs from 'fs';
 import path from 'path';
 import {defineConfig} from 'vite';
 
+function normalizeBuildBase(raw: string | undefined): string {
+  const trimmed = (raw ?? '').trim();
+  if (!trimmed || trimmed === '.' || trimmed === './') {
+    return './';
+  }
+  const stripped = trimmed.replace(/^\/+|\/+$/g, '');
+  return stripped ? `/${stripped}/` : '/';
+}
+
 export default defineConfig(({command}) => {
   return {
-    base: command === 'build' ? './' : '/',
+    base: command === 'build' ? normalizeBuildBase(process.env.VITE_BASE_PATH) : '/',
     plugins: [
       react(),
       tailwindcss(),
@@ -21,6 +30,9 @@ export default defineConfig(({command}) => {
             return;
           }
           const distDir = path.resolve(__dirname, 'dist');
+          if (fs.existsSync(distDir)) {
+            fs.writeFileSync(path.join(distDir, '.nojekyll'), '');
+          }
           const srcAssets = path.resolve(__dirname, 'src/assets');
           const distAssets = path.resolve(distDir, 'src/assets');
           if (fs.existsSync(distDir) && fs.existsSync(srcAssets)) {

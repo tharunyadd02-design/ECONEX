@@ -47,8 +47,38 @@ class AppErrorBoundary extends Component<{ children: ReactNode }, ErrorBoundaryS
   }
 }
 
-createRoot(document.getElementById('root')!).render(
-  <AppErrorBoundary>
-    <App />
-  </AppErrorBoundary>,
-);
+const rootEl = document.getElementById('root');
+
+function renderFatalBootFallback(message: string): void {
+  if (!rootEl || rootEl.childElementCount > 0) return;
+  const wrapper = document.createElement('div');
+  wrapper.className = 'min-h-screen bg-[#14213D] text-[#F4EDE0] flex items-center justify-center p-6';
+  const card = document.createElement('div');
+  card.className = 'max-w-lg w-full bg-[#F4EDE0] text-[#14213D] border border-[#FF6B5B] rounded-md p-6 space-y-2 text-sm';
+  const title = document.createElement('h1');
+  title.className = 'text-base font-semibold';
+  title.textContent = 'ECONEX failed to start';
+  const body = document.createElement('p');
+  body.className = 'text-xs text-[#14213D]/80 font-mono break-words';
+  body.textContent = message;
+  card.append(title, body);
+  wrapper.append(card);
+  rootEl.replaceChildren(wrapper);
+}
+
+window.addEventListener('error', (event) => {
+  renderFatalBootFallback(event.message || 'Unexpected startup error.');
+});
+
+window.addEventListener('unhandledrejection', (event) => {
+  const reason = event.reason instanceof Error ? event.reason.message : String(event.reason ?? 'Unhandled startup rejection.');
+  renderFatalBootFallback(reason);
+});
+
+if (rootEl) {
+  createRoot(rootEl).render(
+    <AppErrorBoundary>
+      <App />
+    </AppErrorBoundary>,
+  );
+}

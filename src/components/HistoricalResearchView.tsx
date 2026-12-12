@@ -232,11 +232,11 @@ export function HistoricalResearchView({ compact = false, onOpenFullView }: Hist
                 Supabase connection awaiting public configuration (no placeholder readings are generated)
               </p>
               <p className="text-[#14213D]/80 leading-relaxed">
-                To display your imported historical research readings from <span className="font-mono text-[#14213D]">resource_readings</span> (labelled <span className="font-mono text-[#14213D]">REAL_RESEARCH_MEASURED</span>), add these two values in <strong>AI Studio → Settings → Secrets</strong> (or in a local <span className="font-mono">.env</span> file):
+                To display your imported historical research readings from <span className="font-mono text-[#14213D]">resource_readings</span> (labelled <span className="font-mono text-[#14213D]">REAL_RESEARCH_MEASURED</span>), add these two public values in <strong>AI Studio → Settings → Secrets</strong>, a local <span className="font-mono">.env</span> file, or GitHub Actions variables (prefixed with <span className="font-mono text-[#14213D]">VITE_</span> for static GitHub Pages builds):
               </p>
               <ul className="font-mono text-[11px] text-[#14213D] space-y-1 pt-1">
-                <li>· SUPABASE_URL — your project URL (https://&lt;project-ref&gt;.supabase.co)</li>
-                <li>· SUPABASE_PUBLISHABLE_KEY — your publishable key (sb_publishable_…) or legacy public anon key</li>
+                <li>· SUPABASE_URL / VITE_SUPABASE_URL — your project URL (https://&lt;project-ref&gt;.supabase.co)</li>
+                <li>· SUPABASE_PUBLISHABLE_KEY / VITE_SUPABASE_PUBLISHABLE_KEY — your publishable key (sb_publishable_…) or legacy public anon key</li>
               </ul>
               <p className="text-[#14213D]/68 pt-1">
                 Never enter your <span className="font-mono">service_role</span> or secret key here. Existing Row Level Security (RLS) policies remain enabled and enforced on every browser query.

@@ -58,6 +58,10 @@ async function requestJson<T>(url: string, init?: RequestInit): Promise<T> {
     }
     throw new Error(message);
   }
+  const contentType = res.headers.get('content-type') ?? '';
+  if (!contentType.includes('application/json')) {
+    throw new Error('Backend API unavailable (received non-JSON response).');
+  }
   return (await res.json()) as T;
 }
 
